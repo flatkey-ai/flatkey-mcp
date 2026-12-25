@@ -4,7 +4,7 @@ Make pictures and videos inside Claude, Cursor, Codex or any other MCP client, w
 
 | "Make a product photo of a matte black water bottle on wet stone, with thin mist and morning light." | "Now turn it into a 5-second video with a slow push-in." |
 | :---: | :---: |
-| <img src="docs/bottle.jpg" width="400" alt="A matte black water bottle on a wet stone, with mist behind it"> | <img src="docs/bottle.gif" width="400" alt="The same bottle in a short video, the camera moves slowly closer"> |
+| <img src="docs/bottle.jpg" width="400" alt="A matte black water bottle on a wet stone, with mist behind it"> | <img src="docs/bottle.webp" width="400" alt="The same bottle in a short video, the camera moves slowly closer"> |
 
 We made both through this server. Picture: `gpt-image-2.6-flare`. Video: `seedance-2.0-mini`.
 
