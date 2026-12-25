@@ -54,7 +54,7 @@ url = "https://console.flatkey.ai/mcp"
 http_headers = { "Authorization" = "Bearer sk-your-flatkey-key" }
 ```
 
-**VS Code** (`.vscode/mcp.json`). VS Code asks for the key once, so it does not stand in the file.
+**VS Code** (`.vscode/mcp.json`). VS Code asks for the key once and keeps it out of the file.
 
 ```json
 {
