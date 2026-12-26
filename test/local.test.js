@@ -71,7 +71,12 @@ test("makes a picture on a model the key can use and saves it where asked", asyn
   assert.deepEqual(await readFile(target), PICTURE);
   const [request] = api.paid();
   assert.equal(request.path, "/v1/images/generations");
-  assert.deepEqual(request.body, { model: "seedream-5-0-pro", prompt: "a water bottle on wet stone", response_format: "url" });
+  assert.deepEqual(request.body, {
+    model: "seedream-5-0-pro",
+    prompt: "a water bottle on wet stone",
+    response_format: "url",
+    watermark: false,
+  });
 });
 
 test("never sends the key to the host that stores the pictures", async () => {

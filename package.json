@@ -1,6 +1,6 @@
 {
   "name": "@flatkey-ai/mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Flatkey MCP server: generate images and videos from any MCP client (Claude, Cursor, Codex) with one Flatkey API key.",
   "type": "module",
   "bin": {

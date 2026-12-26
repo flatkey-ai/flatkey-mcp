@@ -1,6 +1,6 @@
 # Flatkey MCP server
 
-Make pictures and videos inside Claude, Codex, Cursor (now Grok Build), Gemini CLI or any other MCP client, with one Flatkey API key.
+Make pictures and videos inside Claude, Codex, Cursor (now Grok Build), Gemini CLI, DeepSeek Harness or any other MCP client, with one Flatkey account.
 
 | "Make a product photo of a matte black water bottle on wet stone, with thin mist and morning light." | "Now turn it into a 5-second video with a slow push-in." |
 | :---: | :---: |
@@ -10,30 +10,76 @@ We made both through this server. Picture: `gpt-image-2.6-flare`. Video: `seedan
 
 - **Picture models:** GPT Image, Gemini image models, Seedream, Grok Imagine
 - **Video models:** Seedance, Kling, Wan, HappyWan, MiniMax H3, Magi 2, Grok Imagine
-- **One key and one prepaid balance** for all of them. You need no monthly plan. Prices: [flatkey.ai/pricing](https://flatkey.ai/pricing?utm_source=github&utm_medium=readme&utm_campaign=flatkey_mcp)
+- **One account and one prepaid balance** for all of them. You need no monthly plan. Prices: [flatkey.ai/pricing](https://flatkey.ai/pricing?utm_source=github&utm_medium=readme&utm_campaign=flatkey_mcp)
 
 ## Set up
 
-First [create an API key](https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=github&utm_medium=readme&utm_campaign=flatkey_mcp). It starts with `sk-`. Then pick one of two ways:
+First [create a Flatkey account](https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=github&utm_medium=readme&utm_campaign=flatkey_mcp) and add credit. Then pick one of two ways:
 
 | | Hosted by Flatkey | On your computer |
 | --- | --- | --- |
 | You install | nothing | Node.js 20 or newer |
+| You sign in with | your Flatkey account, in the browser | an API key |
 | Pictures and videos you give it | public https addresses | addresses and local files |
 | Results | addresses | files on your disk, or addresses |
 
 ### Hosted by Flatkey
 
-The address is `https://console.flatkey.ai/mcp` (Streamable HTTP). Your key goes into the `Authorization` header.
+The address is `https://console.flatkey.ai/mcp` (Streamable HTTP). Add it to your app and sign in: the browser opens Flatkey, shows which app asks, and you allow it. You copy no key.
+
+For every app you allow, Flatkey makes an API key of its own and names it after the app, for example `Claude Code (MCP)`. You find these keys on the [API Keys page](https://console.flatkey.ai/keys). Set a limit there, or delete a key to end the access of its app.
+
+**Claude app.** Open Customize > Connectors > Add custom connector. Enter the name `Flatkey` and the address above, connect, and sign in.
 
 **Claude Code**
 
 ```bash
-claude mcp add --transport http --scope user flatkey https://console.flatkey.ai/mcp \
-  --header "Authorization: Bearer sk-your-flatkey-key"
+claude mcp add --transport http --scope user flatkey https://console.flatkey.ai/mcp
 ```
 
-**Cursor, now called Grok Build** (`~/.cursor/mcp.json`)
+Then type `/mcp` in Claude Code, pick `flatkey` and sign in. Or install the plugin, which brings the server and a [skill](plugins/flatkey/skills/flatkey-image-video/SKILL.md). With the skill, Claude plans a picture or a clip, names the price and asks before it spends anything:
+
+```text
+/plugin install flatkey --marketplace flatkey-ai/flatkey-mcp
+```
+
+**Grok Build, formerly Cursor** (`~/.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "flatkey": { "url": "https://console.flatkey.ai/mcp" }
+  }
+}
+```
+
+Then open Customize and sign in next to `flatkey`. In the terminal version, type `/mcps`, pick the server and press `i`.
+
+**VS Code.** Run "MCP: Add Server" from the Command Palette, choose HTTP and enter the address. Or write it into `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "flatkey": { "type": "http", "url": "https://console.flatkey.ai/mcp" }
+  }
+}
+```
+
+**Codex.** This command adds the server and opens the browser for the sign-in:
+
+```bash
+codex mcp add flatkey --url https://console.flatkey.ai/mcp
+```
+
+**Gemini CLI.** Add the server, then type `/mcp auth flatkey` in Gemini CLI and answer Yes:
+
+```bash
+gemini mcp add --transport http --scope user flatkey https://console.flatkey.ai/mcp
+```
+
+**DeepSeek Harness.** Install our plugin [dsh-flatkey-media](https://github.com/flatkey-ai/dsh-flatkey-media) and click Connect Flatkey.
+
+**With an API key.** Scripts, servers and apps without a sign-in send a key in the `Authorization` header. [Create one](https://console.flatkey.ai/keys) first. It starts with `sk-`. Most apps read this form:
 
 ```json
 {
@@ -46,7 +92,7 @@ claude mcp add --transport http --scope user flatkey https://console.flatkey.ai/
 }
 ```
 
-**Codex** (`~/.codex/config.toml`)
+Claude Code takes the key as `--header "Authorization: Bearer sk-your-flatkey-key"` at the end of the command above. Codex reads it from `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.flatkey]
@@ -54,34 +100,15 @@ url = "https://console.flatkey.ai/mcp"
 http_headers = { "Authorization" = "Bearer sk-your-flatkey-key" }
 ```
 
-**Gemini CLI.** This repository is also a Gemini CLI extension. The program asks for your key when you install it.
+For Gemini CLI, this repository is also an extension. It asks for your key when you install it:
 
 ```bash
 gemini extensions install https://github.com/flatkey-ai/flatkey-mcp
 ```
 
-**VS Code** (`.vscode/mcp.json`). VS Code asks for the key once and keeps it out of the file.
-
-```json
-{
-  "inputs": [
-    { "type": "promptString", "id": "flatkey-key", "description": "Flatkey API key", "password": true }
-  ],
-  "servers": {
-    "flatkey": {
-      "type": "http",
-      "url": "https://console.flatkey.ai/mcp",
-      "headers": { "Authorization": "Bearer ${input:flatkey-key}" }
-    }
-  }
-}
-```
-
-**Claude app.** Open Customize > Connectors > Add custom connector. Enter the name `Flatkey` and the address above, choose "No sign-in" for the authentication, and add a request header named `authorization` with the value `Bearer sk-your-flatkey-key`. Request headers are a beta feature that some accounts do not have yet. In that case use Claude Desktop with the server on your computer.
-
 ### On your computer
 
-The npm package is [`@flatkey-ai/mcp`](https://www.npmjs.com/package/@flatkey-ai/mcp).
+The npm package is [`@flatkey-ai/mcp`](https://www.npmjs.com/package/@flatkey-ai/mcp). It needs an [API key](https://console.flatkey.ai/keys).
 
 **Claude Code**
 
@@ -134,7 +161,7 @@ Then make something:
 | `list_models` | Lists the models your key can use. Filter by `image`, `video`, `audio` or `text`. | no |
 | `get_credits` | Shows your balance. | no |
 
-An agent decides by itself how often it calls a tool. To cap what it can spend, give the server its own key with a limit: on the [API Keys page](https://console.flatkey.ai/keys) open the menu (⋯) of the key, choose Edit, switch off Unlimited Quota and enter an amount.
+An agent decides by itself how often it calls a tool. To cap what it can spend, set a limit on the key it uses: on the [API Keys page](https://console.flatkey.ai/keys) open the menu (⋯) of the key, choose Edit, switch off Unlimited Quota and enter an amount. After a sign-in, that key has the name of your app.
 
 ### Videos take a while
 

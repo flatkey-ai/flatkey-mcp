@@ -24,7 +24,7 @@ import {
 } from "./flatkey.js";
 
 export const SERVER_NAME = "flatkey";
-export const SERVER_VERSION = "0.2.0";
+export const SERVER_VERSION = "0.3.0";
 
 const LOCAL_MEDIA_TYPES = {
   ".png": { kind: "image", contentType: "image/png" },

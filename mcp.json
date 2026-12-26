@@ -1,11 +1,7 @@
 {
   "mcpServers": {
     "flatkey": {
-      "type": "http",
-      "url": "https://console.flatkey.ai/mcp",
-      "headers": {
-        "Authorization": "Bearer ${FLATKEY_API_KEY}"
-      }
+      "url": "https://console.flatkey.ai/mcp"
     }
   }
 }

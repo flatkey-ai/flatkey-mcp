@@ -1,6 +1,6 @@
 {
   "name": "flatkey",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Make images and videos with Seedance, Kling, Wan, Seedream and more through one Flatkey API key.",
   "mcpServers": {
     "flatkey": {

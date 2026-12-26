@@ -1,8 +1,8 @@
 {
   "name": "flatkey",
   "displayName": "Flatkey: images and videos",
-  "version": "0.2.0",
-  "description": "Make images and videos with Seedance, Kling, Wan, Seedream and more through one Flatkey API key.",
+  "version": "0.3.0",
+  "description": "Make images and videos with Seedance, Kling, Wan, Seedream and more through one Flatkey account.",
   "author": {
     "name": "Flatkey",
     "email": "support@flatkey.ai"
@@ -23,18 +23,6 @@
     "seedream",
     "flatkey"
   ],
-  "variables": {
-    "type": "object",
-    "properties": {
-      "FLATKEY_API_KEY": {
-        "type": "string",
-        "title": "Flatkey API key",
-        "description": "Create a key at https://console.flatkey.ai/keys. It starts with sk-."
-      }
-    },
-    "required": [
-      "FLATKEY_API_KEY"
-    ]
-  },
+  "skills": "./plugins/flatkey/skills/",
   "mcpServers": "./mcp.json"
 }

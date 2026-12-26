@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (DATE)
 
+- The hosted server has a sign-in. Claude, Claude Code, Grok Build, VS Code and other apps connect without a copied key, and each one gets an API key of its own that you can limit or delete.
+- New plugin for Claude Code in `plugins/flatkey`: the hosted server and a skill that plans a picture or a clip, names the price and asks before it spends anything.
+- Pictures from Seedream models no longer carry the "AI-generated" mark in the corner.
+- The files for Grok Build and the MCP Registry no longer ask for a key.
 - The server no longer says that the address of a finished video only opens with your API key. Anyone who has the address can open it until it expires.
 - New files for the hosted server: `gemini-extension.json` for Gemini CLI, `mcp.json` and `.cursor-plugin/plugin.json` for Grok Build, and a workflow that sends `server.json` to the MCP Registry.
 

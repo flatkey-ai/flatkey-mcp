@@ -159,7 +159,7 @@ export function planImageRequest({ apiKey, model, prompt, media = [], ...options
 
   if (gemini) {
     return {
-      // The key travels only in a header: the router access log records the full query string.
+      // The key travels only in a header, never in the address.
       path: `/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       method: "POST",
       headers: { "x-goog-api-key": apiKey ?? "" },
@@ -190,6 +190,8 @@ export function planImageRequest({ apiKey, model, prompt, media = [], ...options
     response_format: "url",
     // Only the GPT image models take temp_url.
     temp_url: gpt ? true : undefined,
+    // Seedream prints "AI-generated" in the corner of a picture unless it is told not to.
+    watermark: seedream ? false : undefined,
   });
   const urls = media.map((entry) => entry.url);
   if (urls.length === 0) return { path: "/v1/images/generations", method: "POST", body };

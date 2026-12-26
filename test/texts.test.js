@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { planVideoRequest } from "../src/flatkey.js";
+import { planImageRequest, planVideoRequest } from "../src/flatkey.js";
 import { SERVER_VERSION } from "../src/server.js";
 
 // What the README and the registry file say has to match the program.
 
+const SKILL = "flatkey-image-video";
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const picture = { url: "https://example.com/a.png", kind: "image" };
 const clip = { url: "https://example.com/a.mp4", kind: "video", role: "reference_video" };
@@ -54,25 +55,83 @@ test("package.json, server.json and the program name the same version and server
   assert.ok(registry.description.length <= 100);
 });
 
-test("the files for Gemini CLI and Grok Build name this version, the hosted address and the key", async () => {
-  const files = ["server.json", "gemini-extension.json", ".cursor-plugin/plugin.json", "mcp.json"];
-  const [registry, gemini, plugin, servers] = (await Promise.all(files.map((path) => read(path)))).map(JSON.parse);
+test("the files for Gemini CLI name this version, the hosted address and the key", async () => {
+  const [registry, gemini] = (await Promise.all([read("server.json"), read("gemini-extension.json")])).map(JSON.parse);
   const { url } = registry.remotes[0];
-  const headers = { Authorization: "Bearer ${FLATKEY_API_KEY}" };
   assert.equal(gemini.version, SERVER_VERSION);
-  assert.deepEqual(gemini.mcpServers, { flatkey: { httpUrl: url, headers } });
+  assert.deepEqual(gemini.mcpServers, { flatkey: { httpUrl: url, headers: { Authorization: "Bearer ${FLATKEY_API_KEY}" } } });
   assert.deepEqual(gemini.settings.map((setting) => [setting.envVar, setting.sensitive]), [["FLATKEY_API_KEY", true]]);
+});
+
+test("the plugins name this version and the hosted address, and leave the key to the sign-in", async () => {
+  const files = ["server.json", ".cursor-plugin/plugin.json", "mcp.json", ".claude-plugin/marketplace.json"];
+  const [registry, cursor, cursorServers, market] = (await Promise.all(files.map((path) => read(path)))).map(JSON.parse);
+  const [{ url, headers }] = registry.remotes;
+  assert.equal(headers, undefined);
+
+  assert.equal(cursor.version, SERVER_VERSION);
+  assert.equal(cursor.variables, undefined);
+  assert.deepEqual(cursorServers.mcpServers, { flatkey: { url } });
+  await Promise.all([cursor.logo, cursor.mcpServers, `${cursor.skills}${SKILL}/SKILL.md`].map((path) => read(path)));
+
+  const [entry] = market.plugins;
+  const [plugin, servers] = (await Promise.all([".claude-plugin/plugin.json", ".mcp.json"]
+    .map((path) => read(`${entry.source}/${path}`)))).map(JSON.parse);
+  assert.equal(market.plugins.length, 1);
+  assert.equal(plugin.name, entry.name);
   assert.equal(plugin.version, SERVER_VERSION);
-  assert.deepEqual(plugin.variables.required, ["FLATKEY_API_KEY"]);
-  assert.deepEqual(servers.mcpServers, { flatkey: { type: "http", url, headers } });
-  await Promise.all([plugin.logo, plugin.mcpServers].map((path) => read(path)));
+  assert.equal(plugin.description, entry.description);
+  assert.deepEqual(servers.mcpServers, { flatkey: { type: "http", url } });
+});
+
+test("the skill has a valid head, and its examples and tables match the program", async () => {
+  const skill = await read(`plugins/flatkey/skills/${SKILL}/SKILL.md`);
+  const [, head] = /^---\n([\s\S]*?)\n---\n/.exec(skill);
+  assert.equal(/^name: (.+)$/m.exec(head)[1], SKILL);
+  assert.ok(/^description: (.+)$/m.exec(head)[1].length <= 1024);
+
+  const [image, video] = [...skill.matchAll(/```json\n([\s\S]*?)```/g)].map((match) => JSON.parse(match[1]));
+  assert.equal(planImageRequest(image).body.model, image.model);
+  assert.equal(planVideoRequest(video).body.duration, video.duration);
+
+  const rows = skill.split("\n")
+    .map((line) => /^\| `([^`]+)` \| [^|]+ \| ([^|]*\d[pPkK]`[^|]*) \| (\d+) to (\d+) \| (?:(\d+) pictures, (\d+) clips|none) \|$/.exec(line))
+    .filter(Boolean);
+  assert.equal(rows.length, 5);
+  for (const [, model, resolutions, shortest, longest, pictures, clips] of rows) {
+    for (const [, resolution] of resolutions.matchAll(/`([^`]+)`/g)) assert.equal(takes(model, { resolution }), true, `${model} ${resolution}`);
+    const [from, to] = [Number(shortest), Number(longest)];
+    for (const [duration, expected] of [[from - 1, false], [from, true], [to, true], [to + 1, false]]) {
+      assert.equal(takes(model, { duration }), expected, `${model} ${duration} seconds`);
+    }
+    for (const [entry, most] of [[picture, Number(pictures ?? 0)], [clip, Number(clips ?? 0)]]) {
+      assert.equal(takes(model, { media: Array(most).fill(entry) }), true, `${model} ${most} ${entry.kind}`);
+      assert.equal(takes(model, { media: Array(most + 1).fill(entry) }), false, `${model} ${most + 1} ${entry.kind}`);
+    }
+    const frames = [{ ...picture, role: "first_frame" }, { ...picture, role: "last_frame" }];
+    assert.equal(takes(model, { media: frames }), true, `${model} frames`);
+  }
 });
 
 test("the setup texts in the README are valid JSON and name the hosted address", async () => {
   const readme = await read("README.md");
   const blocks = [...readme.matchAll(/```json\n([\s\S]*?)```/g)].map((match) => JSON.parse(match[1]));
-  assert.equal(blocks.length, 4);
-  const { remotes } = JSON.parse(await read("server.json"));
-  assert.equal(blocks[0].mcpServers.flatkey.url, remotes[0].url);
-  assert.equal(blocks[1].servers.flatkey.url, remotes[0].url);
+  assert.equal(blocks.length, 5);
+  const { remotes: [{ url }] } = JSON.parse(await read("server.json"));
+  assert.deepEqual(blocks[0].mcpServers.flatkey, { url });
+  assert.deepEqual(blocks[1].servers.flatkey, { type: "http", url });
+  assert.equal(blocks[2].mcpServers.flatkey.url, url);
+  assert.match(blocks[2].mcpServers.flatkey.headers.Authorization, /^Bearer sk-/);
+  const commands = readme.split("\n").filter((line) => /^(claude|codex|gemini) mcp add .*https:/.test(line));
+  assert.equal(commands.length, 3);
+  for (const command of commands) assert.ok(command.endsWith(` ${url}`), command);
+});
+
+test("both READMEs install the plugin with the same line, and the plugin's names its real files", async () => {
+  const [readme, own, market] = await Promise.all(["README.md", "plugins/flatkey/README.md", ".claude-plugin/marketplace.json"].map((path) => read(path)));
+  const line = `/plugin install ${JSON.parse(market).plugins[0].name} --marketplace flatkey-ai/flatkey-mcp`;
+  for (const text of [readme, own]) assert.ok(text.includes(line));
+  const files = [...own.matchAll(/\]\((\.mcp\.json|skills\/[^)]+)\)/g)].map((match) => match[1]);
+  assert.equal(files.length, 2);
+  await Promise.all(files.map((path) => read(`plugins/flatkey/${path}`)));
 });
