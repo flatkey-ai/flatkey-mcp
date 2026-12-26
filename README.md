@@ -175,7 +175,7 @@ An option that a model does not take is refused before the request is sent, so y
 
 - All of them take a `first_frame`. All but the Grok models also take a `last_frame` with it.
 - Kling models take no `ratio` and no `generate_audio`.
-- Reference videos cost extra. `seedance-2.5` bills every clip that has one as 30 seconds, and Wan, HappyWan and MiniMax H3 also bill the seconds of the reference. See the guides for [Seedance](https://docs.flatkey.ai/guides/seedance), [Wan and HappyWan](https://docs.flatkey.ai/guides/wan-3) and [MiniMax H3](https://docs.flatkey.ai/guides/minimax-h3).
+- Reference videos cost extra: Seedance, Wan, HappyWan and MiniMax H3 also bill the seconds of the reference. Seedance first reserves credit for the longest reference the model accepts and gives back what was not used. See the guides for [Seedance](https://docs.flatkey.ai/guides/seedance), [Wan and HappyWan](https://docs.flatkey.ai/guides/wan-3) and [MiniMax H3](https://docs.flatkey.ai/guides/minimax-h3).
 
 For pictures: Gemini image models take no `size`, `n`, `quality` or `output_format`, and Seedream models take no `n` or `quality`. Every picture model takes up to 5 reference pictures.
 
