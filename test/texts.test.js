@@ -54,6 +54,20 @@ test("package.json, server.json and the program name the same version and server
   assert.ok(registry.description.length <= 100);
 });
 
+test("the files for Gemini CLI and Grok Build name this version, the hosted address and the key", async () => {
+  const files = ["server.json", "gemini-extension.json", ".cursor-plugin/plugin.json", "mcp.json"];
+  const [registry, gemini, plugin, servers] = (await Promise.all(files.map((path) => read(path)))).map(JSON.parse);
+  const { url } = registry.remotes[0];
+  const headers = { Authorization: "Bearer ${FLATKEY_API_KEY}" };
+  assert.equal(gemini.version, SERVER_VERSION);
+  assert.deepEqual(gemini.mcpServers, { flatkey: { httpUrl: url, headers } });
+  assert.deepEqual(gemini.settings.map((setting) => [setting.envVar, setting.sensitive]), [["FLATKEY_API_KEY", true]]);
+  assert.equal(plugin.version, SERVER_VERSION);
+  assert.deepEqual(plugin.variables.required, ["FLATKEY_API_KEY"]);
+  assert.deepEqual(servers.mcpServers, { flatkey: { type: "http", url, headers } });
+  await Promise.all([plugin.logo, plugin.mcpServers].map((path) => read(path)));
+});
+
 test("the setup texts in the README are valid JSON and name the hosted address", async () => {
   const readme = await read("README.md");
   const blocks = [...readme.matchAll(/```json\n([\s\S]*?)```/g)].map((match) => JSON.parse(match[1]));

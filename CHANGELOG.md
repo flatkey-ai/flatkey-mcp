@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The server no longer says that the address of a finished video only opens with your API key. Anyone who has the address can open it until it expires.
+- New files for the hosted server: `gemini-extension.json` for Gemini CLI, `mcp.json` and `.cursor-plugin/plugin.json` for Grok Build, and a workflow that sends `server.json` to the MCP Registry.
 
 ## 0.2.0 (December 25, 2026)
 

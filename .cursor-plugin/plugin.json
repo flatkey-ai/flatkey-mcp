@@ -1,0 +1,40 @@
+{
+  "name": "flatkey",
+  "displayName": "Flatkey: images and videos",
+  "version": "0.2.0",
+  "description": "Make images and videos with Seedance, Kling, Wan, Seedream and more through one Flatkey API key.",
+  "author": {
+    "name": "Flatkey",
+    "email": "support@flatkey.ai"
+  },
+  "homepage": "https://flatkey.ai/mcp?utm_source=grok_build_directory&utm_medium=listing&utm_campaign=flatkey_mcp",
+  "repository": "https://github.com/flatkey-ai/flatkey-mcp",
+  "license": "MIT",
+  "logo": "docs/icon.png",
+  "keywords": [
+    "mcp",
+    "image-generation",
+    "video-generation",
+    "text-to-video",
+    "image-to-video",
+    "seedance",
+    "kling",
+    "wan",
+    "seedream",
+    "flatkey"
+  ],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "FLATKEY_API_KEY": {
+        "type": "string",
+        "title": "Flatkey API key",
+        "description": "Create a key at https://console.flatkey.ai/keys. It starts with sk-."
+      }
+    },
+    "required": [
+      "FLATKEY_API_KEY"
+    ]
+  },
+  "mcpServers": "./mcp.json"
+}

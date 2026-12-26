@@ -1,6 +1,6 @@
 # Flatkey MCP server
 
-Make pictures and videos inside Claude, Cursor, Codex or any other MCP client, with one Flatkey API key.
+Make pictures and videos inside Claude, Codex, Cursor (now Grok Build), Gemini CLI or any other MCP client, with one Flatkey API key.
 
 | "Make a product photo of a matte black water bottle on wet stone, with thin mist and morning light." | "Now turn it into a 5-second video with a slow push-in." |
 | :---: | :---: |
@@ -33,7 +33,7 @@ claude mcp add --transport http --scope user flatkey https://console.flatkey.ai/
   --header "Authorization: Bearer sk-your-flatkey-key"
 ```
 
-**Cursor** (`~/.cursor/mcp.json`)
+**Cursor, now called Grok Build** (`~/.cursor/mcp.json`)
 
 ```json
 {
@@ -52,6 +52,12 @@ claude mcp add --transport http --scope user flatkey https://console.flatkey.ai/
 [mcp_servers.flatkey]
 url = "https://console.flatkey.ai/mcp"
 http_headers = { "Authorization" = "Bearer sk-your-flatkey-key" }
+```
+
+**Gemini CLI.** This repository is also a Gemini CLI extension. The program asks for your key when you install it.
+
+```bash
+gemini extensions install https://github.com/flatkey-ai/flatkey-mcp
 ```
 
 **VS Code** (`.vscode/mcp.json`). VS Code asks for the key once and keeps it out of the file.
