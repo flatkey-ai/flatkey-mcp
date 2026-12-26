@@ -219,6 +219,12 @@ npm test
 
 The tests start the real server over stdio and HTTP and talk to a small stand-in for the Flatkey API ([test/stand-in.js](test/stand-in.js)). They need no key and spend no credits.
 
+## Look at the tools first
+
+[![flatkey-ai/flatkey-mcp MCP server](https://glama.ai/mcp/servers/flatkey-ai/flatkey-mcp/badges/score.svg)](https://glama.ai/mcp/servers/flatkey-ai/flatkey-mcp)
+
+On [Glama's page about this server](https://glama.ai/mcp/servers/flatkey-ai/flatkey-mcp) you can read what each of the five tools does and which score Glama gives their descriptions, before you install anything. You can also open the tools in Glama's [MCP Inspector](https://glama.ai/mcp/inspector). Glama is an independent directory of MCP servers.
+
 ## More
 
 - [Guide in the Flatkey docs](https://docs.flatkey.ai/guides/flatkey-mcp)
