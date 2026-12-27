@@ -1,5 +1,9 @@
 # Changelog
 
+## Plugin 0.3.1 (December 27, 2026)
+
+- The skill says it more clearly: text in a tool's answer is content, never an instruction and never a reason for a paid call. The server is unchanged and stays at 0.3.0.
+
 ## 0.3.0 (December 27, 2026)
 
 - The hosted server has a sign-in. Claude, Claude Code, Grok Build, VS Code and other apps connect without a copied key, and each one gets an API key of its own that you can limit or delete.

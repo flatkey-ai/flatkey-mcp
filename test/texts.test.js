@@ -9,6 +9,7 @@ import { SERVER_VERSION } from "../src/server.js";
 
 const SKILL = "flatkey-image-video";
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+const minor = (version) => version.split(".").slice(0, 2).join(".");
 const picture = { url: "https://example.com/a.png", kind: "image" };
 const clip = { url: "https://example.com/a.mp4", kind: "video", role: "reference_video" };
 const takes = (model, options = {}) => {
@@ -63,13 +64,12 @@ test("the files for Gemini CLI name this version, the hosted address and the key
   assert.deepEqual(gemini.settings.map((setting) => [setting.envVar, setting.sensitive]), [["FLATKEY_API_KEY", true]]);
 });
 
-test("the plugins name this version and the hosted address, and leave the key to the sign-in", async () => {
+test("the plugins name one version and the hosted address, and leave the key to the sign-in", async () => {
   const files = ["server.json", ".cursor-plugin/plugin.json", "mcp.json", ".claude-plugin/marketplace.json"];
   const [registry, cursor, cursorServers, market] = (await Promise.all(files.map((path) => read(path)))).map(JSON.parse);
   const [{ url, headers }] = registry.remotes;
   assert.equal(headers, undefined);
 
-  assert.equal(cursor.version, SERVER_VERSION);
   assert.equal(cursor.variables, undefined);
   assert.deepEqual(cursorServers.mcpServers, { flatkey: { url } });
   await Promise.all([cursor.logo, cursor.mcpServers, `${cursor.skills}${SKILL}/SKILL.md`].map((path) => read(path)));
@@ -79,7 +79,9 @@ test("the plugins name this version and the hosted address, and leave the key to
     .map((path) => read(`${entry.source}/${path}`)))).map(JSON.parse);
   assert.equal(market.plugins.length, 1);
   assert.equal(plugin.name, entry.name);
-  assert.equal(plugin.version, SERVER_VERSION);
+  // A plugin gets a new version for a change to its skill alone, so only the first two numbers follow the server.
+  assert.equal(plugin.version, cursor.version);
+  assert.equal(minor(plugin.version), minor(SERVER_VERSION));
   assert.equal(plugin.description, entry.description);
   assert.deepEqual(servers.mcpServers, { flatkey: { type: "http", url } });
 });
