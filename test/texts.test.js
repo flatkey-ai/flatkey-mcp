@@ -123,8 +123,11 @@ test("the setup texts in the README are valid JSON and name the hosted address",
   assert.equal(blocks[2].mcpServers.flatkey.url, url);
   assert.match(blocks[2].mcpServers.flatkey.headers.Authorization, /^Bearer sk-/);
   const commands = readme.split("\n").filter((line) => /^(claude|codex|gemini) mcp add .*https:/.test(line));
-  assert.equal(commands.length, 3);
-  for (const command of commands) assert.ok(command.endsWith(` ${url}`), command);
+  assert.equal(commands.length, 4);
+  assert.deepEqual(
+    commands.filter((command) => !command.endsWith(` ${url}`)),
+    [`codex mcp add flatkey --url ${url} --bearer-token-env-var FLATKEY_API_KEY`],
+  );
 });
 
 test("both READMEs install the plugin with the same line, and the plugin's names its real files", async () => {

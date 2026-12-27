@@ -31,7 +31,6 @@ const LOCAL_MEDIA_TYPES = {
   ".jpg": { kind: "image", contentType: "image/jpeg" },
   ".jpeg": { kind: "image", contentType: "image/jpeg" },
   ".webp": { kind: "image", contentType: "image/webp" },
-  ".gif": { kind: "image", contentType: "image/gif" },
   ".mp4": { kind: "video", contentType: "video/mp4" },
   ".mov": { kind: "video", contentType: "video/quicktime" },
 };

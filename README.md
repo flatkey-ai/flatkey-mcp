@@ -29,7 +29,7 @@ The address is `https://console.flatkey.ai/mcp` (Streamable HTTP). Add it to you
 
 For every app you allow, Flatkey makes an API key of its own and names it after the app, for example `Claude Code (MCP)`. You find these keys on the [API Keys page](https://console.flatkey.ai/keys). Set a limit there, or delete a key to end the access of its app.
 
-**Claude app.** Open Customize > Connectors > Add custom connector. Enter the name `Flatkey` and the address above, connect, and sign in.
+**Claude app.** Open Customize > [Connectors](https://claude.ai/customize/connectors), click **+ Add** and then **Add custom connector**. Enter the address above and click **Continue**. **Sign-in method** shows OAuth: leave it and click **Add**. Then connect and sign in. If Claude says "You already have a connector with this URL", remove the old one first.
 
 **Claude Code**
 
@@ -92,12 +92,11 @@ gemini mcp add --transport http --scope user flatkey https://console.flatkey.ai/
 }
 ```
 
-Claude Code takes the key as `--header "Authorization: Bearer sk-your-flatkey-key"` at the end of the command above. Codex reads it from `~/.codex/config.toml`:
+Claude Code takes the key as `--header "Authorization: Bearer sk-your-flatkey-key"` at the end of the command above. Codex reads it from an environment variable, so it stays out of the settings file:
 
-```toml
-[mcp_servers.flatkey]
-url = "https://console.flatkey.ai/mcp"
-http_headers = { "Authorization" = "Bearer sk-your-flatkey-key" }
+```bash
+export FLATKEY_API_KEY=sk-your-flatkey-key
+codex mcp add flatkey --url https://console.flatkey.ai/mcp --bearer-token-env-var FLATKEY_API_KEY
 ```
 
 For Gemini CLI, this repository is also an extension. It asks for your key when you install it:
@@ -210,7 +209,7 @@ For pictures: Gemini image models take no `size`, `n`, `quality` or `output_form
 
 - The address of a finished picture or video is temporary, and anyone who has it can open it until it expires. Treat it as private, and save what you want to keep.
 - On your computer, `save_to` (a file or a folder) keeps a copy. `FLATKEY_OUTPUT_DIR` keeps every result in one folder. Finished videos are always saved: where you asked, or in `~/flatkey-output`.
-- Local files that you pass as a frame or a reference are uploaded to Flatkey's temporary storage first. Pictures can be png, jpg, webp or gif, videos mp4 or mov.
+- Local files that you pass as a frame or a reference are uploaded to Flatkey's temporary storage first. Pictures can be png, jpg or webp, videos mp4 or mov.
 - The hosted server reads no local files and has no `save_to`. If you only have a file, run the server on your computer.
 
 Prompts, pictures and videos go to Flatkey and the model services it uses. The [privacy policy](https://flatkey.ai/privacy) says what is kept and for how long (section 9).
