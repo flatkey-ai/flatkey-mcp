@@ -8,7 +8,9 @@ Make pictures and videos inside Claude, Codex, Cursor (now Grok Build), Gemini C
 
 We made both through this server. Picture: `gpt-image-2.6-flare`. Video: `seedance-2.0-mini`.
 
-- **Picture models:** GPT Image, Gemini image models, Seedream, Grok Imagine
+Flatkey is an AI infrastructure platform with one API key for AI models and tools.
+
+- **Picture models:** Nano Banana 3, GPT Image 2.6, Gemini image models, Seedream, Grok Imagine
 - **Video models:** Seedance, Kling, Wan, HappyWan, MiniMax H3, Magi 2, Grok Imagine
 - **One account and one prepaid balance** for all of them. You need no monthly plan. Prices: [flatkey.ai/pricing](https://flatkey.ai/pricing?utm_source=github&utm_medium=readme&utm_campaign=flatkey_mcp)
 
