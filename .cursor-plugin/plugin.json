@@ -2,7 +2,7 @@
   "name": "flatkey",
   "displayName": "Flatkey: images and videos",
   "version": "0.3.1",
-  "description": "Make images and videos with Seedance, Kling, Wan, Seedream and more through one Flatkey account.",
+  "description": "Make images (Nano Banana 3, GPT Image, Seedream) and videos (Seedance, Kling, Wan) with one account at Flatkey, the AI infrastructure platform.",
   "author": {
     "name": "Flatkey",
     "email": "support@flatkey.ai"
@@ -17,6 +17,8 @@
     "video-generation",
     "text-to-video",
     "image-to-video",
+    "nano-banana",
+    "gpt-image",
     "seedance",
     "kling",
     "wan",

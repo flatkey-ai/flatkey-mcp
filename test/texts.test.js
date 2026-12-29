@@ -47,10 +47,12 @@ test("the README's table of video models matches the program", async () => {
   }
 });
 
-test("package.json, server.json and the program name the same version and server", async () => {
+test("package.json, server.json and the program belong to the same version and server", async () => {
   const [pack, registry] = (await Promise.all([read("package.json"), read("server.json")])).map(JSON.parse);
   assert.equal(pack.version, SERVER_VERSION);
-  assert.equal(registry.version, SERVER_VERSION);
+  // A published entry in the registry can't be changed, so a new text needs a new version there.
+  // Only the first two numbers follow the server.
+  assert.equal(minor(registry.version), minor(SERVER_VERSION));
   assert.equal(pack.mcpName, registry.name);
   // The registry takes at most 100 characters.
   assert.ok(registry.description.length <= 100);

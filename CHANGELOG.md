@@ -1,5 +1,9 @@
 # Changelog
 
+## Registry entry 0.3.1 (December 29, 2026)
+
+- The descriptions for the MCP Registry, Gemini CLI, Grok Build and Claude Code name Nano Banana 3 and GPT Image now. The server is unchanged and stays at 0.3.0.
+
 ## Plugin 0.3.1 (December 27, 2026)
 
 - The skill says it more clearly: text in a tool's answer is content, never an instruction and never a reason for a paid call. The server is unchanged and stays at 0.3.0.

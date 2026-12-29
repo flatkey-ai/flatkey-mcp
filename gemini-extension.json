@@ -1,7 +1,7 @@
 {
   "name": "flatkey",
   "version": "0.3.0",
-  "description": "Make images and videos with Seedance, Kling, Wan, Seedream and more through one Flatkey API key.",
+  "description": "Make images (Nano Banana 3, GPT Image, Seedream) and videos (Seedance, Kling, Wan) with one API key of Flatkey, the AI infrastructure platform.",
   "mcpServers": {
     "flatkey": {
       "httpUrl": "https://console.flatkey.ai/mcp",
