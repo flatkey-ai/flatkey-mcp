@@ -1,7 +1,7 @@
 {
   "name": "@flatkey-ai/mcp",
   "version": "0.3.0",
-  "description": "Flatkey MCP server: generate images and videos from any MCP client (Claude, Cursor, Codex) with one Flatkey API key.",
+  "description": "MCP server for images and videos (Nano Banana 3, GPT Image, Seedance, Kling, Wan) in Claude, Cursor and Codex. From Flatkey, the AI infrastructure platform with one API key.",
   "type": "module",
   "bin": {
     "flatkey-mcp": "bin/flatkey-mcp.js"
