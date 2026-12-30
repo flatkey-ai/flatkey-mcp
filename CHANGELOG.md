@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.3.2 (December 30, 2026)
+
+- The hosted server has a sixth tool, `get_image`. A picture that takes longer than about 45 seconds comes back as `processing` with a `task_id`, and `get_image` returns it once it is ready. It is paid once. The skill and both READMEs say so now.
+- The skill offers Nano Banana 3 and GPT Image first.
+- The npm package is unchanged and stays at 0.3.0.
+
 ## Registry entry 0.3.1 (December 29, 2026)
 
 - The descriptions for the MCP Registry, Gemini CLI, Grok Build and Claude Code name Nano Banana 3 and GPT Image now. The server is unchanged and stays at 0.3.0.

@@ -157,6 +157,7 @@ Then make something:
 | Tool | What it does | Spends credits |
 | --- | --- | --- |
 | `generate_image` | Makes a picture from text, or edits and restyles the pictures in `reference_images`. GPT image models also make animated GIFs. | yes |
+| `get_image` | Looks up a picture that was not ready yet and returns it once it is. Only on the hosted server. | no |
 | `generate_video` | Makes a video from text, from a first frame, from a first and a last frame, or after reference pictures and videos. | yes |
 | `get_video` | Looks up a video that was still rendering and returns it once it is ready. | no |
 | `list_models` | Lists the models your key can use. Filter by `image`, `video`, `audio` or `text`. | no |
@@ -173,6 +174,8 @@ A 5-second clip usually takes 2 to 4 minutes, which is longer than many clients 
 ```
 
 The agent calls `get_video` with that number until `status` is `completed`. On your computer `wait_seconds` goes up to 280, on the hosted server up to 50.
+
+Most pictures come back in the same call. If one takes longer than about 45 seconds on the hosted server, `generate_image` answers in the same way, with a `task_id` that starts with `image_`, and the agent gets the picture with `get_image`. You pay for it once and can fetch it for 12 hours. On your computer the program waits until the picture is there.
 
 ### Which model runs
 
@@ -251,7 +254,7 @@ The tests start the real server over stdio and HTTP and talk to a small stand-in
 
 [![flatkey-ai/flatkey-mcp MCP server](https://glama.ai/mcp/servers/flatkey-ai/flatkey-mcp/badges/score.svg)](https://glama.ai/mcp/servers/flatkey-ai/flatkey-mcp)
 
-On [Glama's page about this server](https://glama.ai/mcp/servers/flatkey-ai/flatkey-mcp) you can read what each of the five tools does and which score Glama gives their descriptions, before you install anything. You can also open the tools in Glama's [MCP Inspector](https://glama.ai/mcp/inspector). Glama is an independent directory of MCP servers.
+On [Glama's page about this server](https://glama.ai/mcp/servers/flatkey-ai/flatkey-mcp) you can read what each tool of the npm package does and which score Glama gives their descriptions, before you install anything. You can also open the tools in Glama's [MCP Inspector](https://glama.ai/mcp/inspector). Glama is an independent directory of MCP servers.
 
 ## More
 

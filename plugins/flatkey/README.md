@@ -1,6 +1,8 @@
 # Flatkey: images and videos
 
-A plugin for Claude Code and Grok Build. It connects the agent to [Flatkey](https://flatkey.ai/mcp)'s hosted server for pictures and videos, and it brings a guide that makes the agent plan first, name the price and ask before it spends anything.
+[Flatkey](https://flatkey.ai/mcp) is an AI infrastructure platform with one API key for AI models and tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0, Wan 3.0) and text (Gemini, DeepSeek, Qwen, Kimi, GLM).
+
+This plugin for Claude Code and Grok Build connects the agent to Flatkey's hosted server for pictures and videos. It also brings a guide that makes the agent plan first, name the price and ask before it spends anything.
 
 Flatkey makes this plugin. You need a Flatkey account with credit, and there is no monthly plan to buy.
 
@@ -27,7 +29,7 @@ Ask for something, for example:
 
 The plugin has no hooks, no commands and no program that runs on your computer.
 
-The server has five tools. `generate_image` and `generate_video` spend credit. `get_video`, `list_models` and `get_credits` don't.
+The server has six tools. `generate_image` and `generate_video` spend credit. `get_image`, `get_video`, `list_models` and `get_credits` don't.
 
 ## Network, sign-in and data
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Flatkey MCP server (https://console.flatkey.ai/mcp) and a Flatkey account with credit.
 metadata:
   author: flatkey-ai
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Pictures and videos with the Flatkey tools
@@ -40,12 +40,12 @@ References need a public https address. The hosted server can't read files on th
 
 | Model | Good for | `size` | Price |
 | --- | --- | --- | --- |
-| `seedream-5-0` | The first choice | `2048x2048`, `2560x1440`, `1440x2560`, `2304x1728`, `1728x2304` | Per picture, the same for every size |
+| `gemini-nano-banana-3` | The first choice when the shape doesn't have to be exact, and for changes to an existing picture | Not possible, name the shape in the prompt | Per token. In December 2026 one picture without references cost us about $0.03 |
+| `gpt-image-2.6-flare` | An exact shape: 1:1, 3:2 or 2:3 | `1024x1024`, `1536x1024`, `1024x1536` | Per token, not known before the run. A higher `quality` costs more |
+| `seedream-5-0` | An exact 16:9, 9:16, 4:3 or 3:4, and a price that is known before the run | `2048x2048`, `2560x1440`, `1440x2560`, `2304x1728`, `1728x2304` | Per picture, the same for every size |
 | `seedream-5-0-pro` | A second opinion on a hard prompt | `1K`, or the same exact sizes | Per picture: the listed price for `1K`, double for the others. Each reference after the first adds a fifteenth of the listed price |
-| `gemini-3.1-flash-image` | Changes to an existing picture | Not possible, name the shape in the prompt | Per token, not known before the run |
-| `gpt-image-2.6-flare` | Animated GIFs, or several variants with `n` | `1024x1024`, `1536x1024`, `1024x1536` | Per token, not known before the run |
 
-All of them take up to 5 pictures in `reference_images`. Seedream and Gemini models make one picture per call.
+All of them take up to 5 pictures in `reference_images`. Make one picture per call. Only GPT Image takes `quality`: `low`, `medium` or `high`. It also makes animated GIFs, with `output_format` set to `gif`. Nano Banana 3 takes no `output_format`.
 
 ### Videos: `generate_video`
 
@@ -72,7 +72,7 @@ Without a terminal, open that address with the web tool of the app. The same pri
 - `per_image`: multiply by the number of pictures and add the extras from the table above.
 - `per_second`: take the row with your resolution. Its `reference_video` must be `true` if you send a reference clip, and `false` if you don't. Multiply its `price` by the seconds and by the number of clips.
 - With a reference clip, its own seconds are billed too: multiply by your seconds plus its seconds. The balance can drop by more at the start. The rest comes back when the clip is done.
-- `per_million_tokens`: the price depends on the run. Say that you can't name it in advance, or take a model with a price per picture.
+- `per_million_tokens`: the price depends on the run. If the table above has an amount, give it as an estimate. Otherwise say that you can't name the price in advance, or take a model with a price per picture.
 
 Example with a made-up rate: at 0.10 per second, three 5-second clips cost 3 x 5 x 0.10 = 1.50.
 
@@ -110,6 +110,8 @@ A clip with `generate_video`:
 
 Clips take minutes. `generate_video` waits a short time and then answers `processing` with a `task_id`. Write the `task_id` down at once. Call `get_video` with it about every 30 seconds until the clip is `completed` or the tool reports a failure. Looking costs nothing. Never order the same clip again while it is in work.
 
+A picture is usually ready in one call. If `generate_image` answers `processing` with a `task_id` too, call `get_image` with it about every 15 seconds until the picture is there. It is ordered and paid once, so don't order it again. If the app has no `get_image`, `get_video` takes that `task_id` as well.
+
 The answer holds a `url`. It is temporary, and everyone who has it can open the file. Give it to the person at once and tell them to save the file. With a terminal, save it yourself:
 
 ```bash
@@ -122,7 +124,7 @@ curl -sL -o shot-1-draft.mp4 "ADDRESS"
 2. **Fix the look with one picture** of the product or characters on a plain background. Let the person approve it before any clip.
 3. **Give that picture to every clip** in `reference_images`, and describe in each prompt what must stay the same.
 4. **Draft the hardest shot** with `seedance-2.0-mini` at 480p. Change the prompt there, not at full resolution.
-5. **Keep a log:** shot, model, `task_id`, price, address, verdict. After an interruption, read it and fetch the clips with `get_video`. Don't order them again.
+5. **Keep a log:** shot, model, `task_id`, price, address, verdict. After an interruption, read it and fetch the clips with `get_video` and the pictures with `get_image`. Don't order them again.
 
 ## 6. Check and hand over
 
