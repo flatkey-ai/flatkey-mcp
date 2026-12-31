@@ -193,7 +193,7 @@ An option that a model does not take is refused before the request is sent, so y
 | `seedance-2.0-fast` | 480p, 720p | 4 to 15 | 9 | 3 |
 | `seedance-2.0-mini` | 480p, 720p | 4 to 15 | 9 | 3 |
 | `kling-4.0` | 720p, 1080p | 3 to 30 | none | none |
-| `kling-4.0-flash` | 720p, 1080p | 3 to 30 | none | none |
+| `kling-4.0-flash` | 720p | 3 to 30 | none | none |
 | `kling-4.5-preview` | 480p, 1080p | 3 to 45 | none | none |
 | `wan3.0-video` | 480p, 720p, 1080p | 2 to 30 | 10 | 5 |
 | `wan3.0-video-prime` | 480p, 720p, 1080p | 2 to 30 | 10 | 5 |

@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+
+- `kling-4.0-flash` takes 720p only, as Flatkey does since December 31, 2026. The npm package 0.3.0 still offers 1080p, and Flatkey refuses it before anything is charged. The hosted server knows the new limit already.
+
 ## Plugin 0.3.2 (December 30, 2026)
 
 - The hosted server has a sixth tool, `get_image`. A picture that takes longer than about 45 seconds comes back as `processing` with a `task_id`, and `get_image` returns it once it is ready. It is paid once. The skill and both READMEs say so now.

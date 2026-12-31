@@ -234,7 +234,7 @@ const VIDEO_MODELS = new Map(Object.entries({
   "happywan-prime": videoRules(CONTENT, ["480p", "720p", "1080p"], "720p", [2, 45], 50, 10),
   "magi-2": videoRules(CONTENT, ["1080p"], "1080p", [4, 30], 10, 5),
   "kling-4.0": videoRules(KLING, ["720p", "1080p"], "720p", [3, 30], 0, 0),
-  "kling-4.0-flash": videoRules(KLING, ["720p", "1080p"], "720p", [3, 30], 0, 0),
+  "kling-4.0-flash": videoRules(KLING, ["720p"], "720p", [3, 30], 0, 0),
   "kling-4.5-preview": videoRules(KLING, ["480p", "1080p"], "1080p", [3, 45], 0, 0),
   "grok-imagine-video": videoRules(GROK, ["480p", "720p"], "720p", [1, 15], 7, 0),
   "grok-imagine-video-1.5": videoRules(GROK, ["480p", "720p", "1080p"], "720p", [1, 15], 14, 0),
